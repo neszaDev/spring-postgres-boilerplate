@@ -6,7 +6,8 @@ rest of the codebase expects. See [architecture](architecture.md) for why it is 
 
 ## Add a feature
 
-Copy `testresult` and rename. A feature `<feature>` with table `<table>` needs:
+Copy `testresult` and rename; if you removed it, copy `file` instead. A feature `<feature>`
+with table `<table>` needs:
 
 1. **Package** `src/main/java/com/example/boilerplate/<feature>/`:
    - entity: extends `AuditableEntity`
@@ -16,7 +17,11 @@ Copy `testresult` and rename. A feature `<feature>` with table `<table>` needs:
    - `dto/`: request and response records
 2. **Migration** `src/main/resources/db/migration/V{next}__add_<table>.sql`. With `V1` to `V5`
    applied, `next` is `6`. The entity must match the migration: `ddl-auto: validate` stops the
-   app at startup when they differ, and every `*IT` fails with it.
+   app at startup when they differ, and every `*IT` fails with it. An owner column is
+   `owner_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE`, as in `V4` and `V5`:
+   deleting a user deletes their rows, and without the cascade the admin delete fails. Data
+   kept outside the database (files, external records) is removed by listening for
+   `UserDeletionEvent` after commit, as `FileService.deleteFilesOf` does.
 3. **Errors**: throw `NotFoundException` or `ConflictException`, or add an exception and map it
    in `GlobalExceptionHandler`. Every error response uses the `ApiError` shape.
 4. **Owner-scoped data**: every repository method filters by owner email, as
