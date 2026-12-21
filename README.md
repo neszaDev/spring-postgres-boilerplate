@@ -56,6 +56,7 @@ env/                            .env.example (tracked) and your local .env (git-
 | Guide | Covers |
 |---|---|
 | [Architecture](docs/architecture.md) | Request flow, feature layout, security model, persistence |
+| [Features](docs/features.md) | Add a feature, remove the example |
 | [API guide](docs/api.md) | Endpoints, error format, curl walkthrough |
 | [Configuration](docs/configuration.md) | Every environment variable and profile |
 | [Database](docs/database.md) | Flyway migrations: adding, naming, rules |

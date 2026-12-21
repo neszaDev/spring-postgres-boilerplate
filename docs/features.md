@@ -1,0 +1,60 @@
+# Features
+
+How to add a feature, and how to remove the `testresult` example once you no longer need it.
+`testresult` is the template: an owner-scoped CRUD feature with one table, written the way the
+rest of the codebase expects. See [architecture](architecture.md) for why it is shaped this way.
+
+## Add a feature
+
+Copy `testresult` and rename. A feature `<feature>` with table `<table>` needs:
+
+1. **Package** `src/main/java/com/example/boilerplate/<feature>/`:
+   - entity: extends `AuditableEntity`
+   - repository: Spring Data interface
+   - service: owns `@Transactional` and the business rules
+   - controller: validates with `@Valid` and returns only `dto/` records, never the entity
+   - `dto/`: request and response records
+2. **Migration** `src/main/resources/db/migration/V{next}__add_<table>.sql`. With `V1` to `V5`
+   applied, `next` is `6`. The entity must match the migration: `ddl-auto: validate` stops the
+   app at startup when they differ, and every `*IT` fails with it.
+3. **Errors**: throw `NotFoundException` or `ConflictException`, or add an exception and map it
+   in `GlobalExceptionHandler`. Every error response uses the `ApiError` shape.
+4. **Owner-scoped data**: every repository method filters by owner email, as
+   `findByIdAndOwnerEmail` and `findByOwnerEmail` do. Another user's row is a 404, not a 403.
+5. **Security**: new `/api/v1/**` paths need a token by default (`anyRequest().authenticated()`
+   in `SecurityConfig`). Adding a `permitAll()` or `hasRole` matcher needs a `SecurityIT` case.
+6. **Tests**: `src/test/java/com/example/boilerplate/<feature>/<Feature>IT.java`, extending
+   `support/AbstractIntegrationTest`. Cover create, read, update and delete, validation 400s,
+   and the other-owner 404. Add a `*Test` for logic that needs no Spring context.
+7. **Docs**: an endpoint section in [api.md](api.md); the feature in the "Feature layout"
+   list of [architecture.md](architecture.md) and in the `AGENTS.md` layout block.
+8. **Done** when `make verify` passes.
+
+## Remove the testresult example
+
+1. Delete `src/main/java/com/example/boilerplate/testresult/` and
+   `src/test/java/com/example/boilerplate/testresult/`.
+2. Add `src/main/resources/db/migration/V{next}__drop_test_results.sql` containing
+   `DROP TABLE test_results;`. Keep `V4__add_test_results.sql`: applied migrations are immutable.
+3. Three shared tests use `/api/v1/test-results` as a convenient authenticated endpoint. Point
+   each at another endpoint with the same shape, and keep what each assertion proves:
+   - `common/ErrorHandlingIT`: client mistakes give 400 or 405, never 500: an out-of-range
+     `size` query parameter, a non-numeric path id, a malformed JSON body, an unsupported
+     method. It needs a paged `GET`, a `GET /{id}` and a JSON `POST`. `/api/v1/files` has the
+     first two and answers `PUT` with 405; its upload is multipart, so for the malformed-JSON
+     case use your own feature or `POST /api/v1/auth/login`.
+   - `security/SecurityIT`: a protected path without a token is a 401. Any authenticated
+     path works, such as `/api/v1/files`.
+   - `user/UserAdminIT`: deleting a user deletes the rows they own. Create an owned row
+     through another feature first, such as a file upload to `/api/v1/files`.
+4. Remove the `testresult` mentions from [api.md](api.md), [architecture.md](architecture.md),
+   [database.md](database.md), [testing.md](testing.md), `AGENTS.md` and `README.md`.
+5. Find leftovers:
+
+   ```sh
+   git grep -n -i -E "testresult|test-results|test_results" -- . \
+     ":!src/main/resources/db/migration/V4__add_test_results.sql" ":!docs/plans/" ":!docs/features.md"
+   ```
+
+   Expected: only the new drop migration.
+6. **Done** when `make verify` passes.
