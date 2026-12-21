@@ -48,13 +48,15 @@ Copy `testresult` and rename. A feature `<feature>` with table `<table>` needs:
    - `user/UserAdminIT`: deleting a user deletes the rows they own. Create an owned row
      through another feature first, such as a file upload to `/api/v1/files`.
 4. Remove the `testresult` mentions from [api.md](api.md), [architecture.md](architecture.md),
-   [database.md](database.md), [testing.md](testing.md), `AGENTS.md` and `README.md`.
-5. Find leftovers:
+   [testing.md](testing.md), `AGENTS.md`, `README.md` and the comment above the
+   `maven-surefire-plugin` in `pom.xml`. In [database.md](database.md), keep the `V4` row (it is history)
+   and add a row for the drop migration.
+5. Stage everything (`git add -A`; `git grep` skips untracked files), then find leftovers:
 
    ```sh
    git grep -n -i -E "testresult|test-results|test_results" -- . \
      ":!src/main/resources/db/migration/V4__add_test_results.sql" ":!docs/plans/" ":!docs/features.md"
    ```
 
-   Expected: only the new drop migration.
+   Expected: only the drop migration and the `V4` and drop rows in `docs/database.md`.
 6. **Done** when `make verify` passes.
