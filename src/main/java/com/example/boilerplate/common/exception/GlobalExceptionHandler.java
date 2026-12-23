@@ -71,7 +71,7 @@ public class GlobalExceptionHandler {
   /** Over spring.servlet.multipart limits, before the controller runs. */
   @ExceptionHandler(MaxUploadSizeExceededException.class)
   ResponseEntity<ApiError> uploadTooLarge(MaxUploadSizeExceededException e, HttpServletRequest r) {
-    return error(HttpStatus.PAYLOAD_TOO_LARGE, "File is too large", r, Map.of());
+    return error(HttpStatus.CONTENT_TOO_LARGE, "File is too large", r, Map.of());
   }
 
   @ExceptionHandler(NotFoundException.class)

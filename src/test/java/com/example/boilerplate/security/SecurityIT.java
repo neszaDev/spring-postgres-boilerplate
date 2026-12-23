@@ -58,7 +58,7 @@ class SecurityIT extends AbstractIntegrationTest {
   @Test
   void tokenOfDeletedUserIsUnauthorized() throws Exception {
     String email = uniqueEmail();
-    String token = register(email).get("accessToken").asText();
+    String token = register(email).get("accessToken").asString();
     users.delete(users.findByEmail(email).orElseThrow());
 
     mvc.perform(get("/api/v1/users/me").header(HttpHeaders.AUTHORIZATION, bearer(token)))

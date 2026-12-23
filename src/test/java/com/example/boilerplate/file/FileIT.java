@@ -15,7 +15,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.ResultActions;
-import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 
 class FileIT extends AbstractIntegrationTest {
   static final byte[] PNG = FileSignaturesTest.PNG;
@@ -102,7 +102,7 @@ class FileIT extends AbstractIntegrationTest {
     byte[] big = new byte[(int) properties.maxSize().toBytes() + 1];
     java.util.Arrays.fill(big, (byte) 'a');
     upload(token, new MockMultipartFile("file", "big.txt", "text/plain", big))
-        .andExpect(status().isPayloadTooLarge())
+        .andExpect(status().isContentTooLarge())
         .andExpect(jsonPath("$.status").value(413));
     mvc.perform(
             auth(post("/api/v1/files"), token)
@@ -121,7 +121,7 @@ class FileIT extends AbstractIntegrationTest {
   @Test
   void deletingTheOwnerRemovesTheirStoredFiles() throws Exception {
     String email = uniqueEmail();
-    String owner = register(email).get("accessToken").asText();
+    String owner = register(email).get("accessToken").asString();
     Path blob = blob(uploadId(owner, text("notes.txt", "hello")));
     assertThat(blob).exists();
 
@@ -163,8 +163,8 @@ class FileIT extends AbstractIntegrationTest {
         "file", name, "text/plain", content.getBytes(StandardCharsets.UTF_8));
   }
 
-  private static MockHttpServletRequestBuilder auth(
-      MockHttpServletRequestBuilder request, String accessToken) {
+  private static <B extends AbstractMockHttpServletRequestBuilder<B>> B auth(
+      B request, String accessToken) {
     return request.header(HttpHeaders.AUTHORIZATION, bearer(accessToken));
   }
 }

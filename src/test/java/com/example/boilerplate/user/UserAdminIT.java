@@ -76,7 +76,7 @@ class UserAdminIT extends AbstractIntegrationTest {
   @Test
   void promotingAUserGrantsAccessAndSignsThemOut() throws Exception {
     String email = uniqueEmail();
-    String refreshToken = register(email).get("refreshToken").asText();
+    String refreshToken = register(email).get("refreshToken").asString();
     long id = idOf(email);
 
     mvc.perform(patchJson(id, Map.of("role", "ADMIN"), admin))
@@ -89,7 +89,7 @@ class UserAdminIT extends AbstractIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json.writeValueAsString(Map.of("refreshToken", refreshToken))))
         .andExpect(status().isUnauthorized());
-    String promoted = login(email, PASSWORD).get("accessToken").asText();
+    String promoted = login(email, PASSWORD).get("accessToken").asString();
     mvc.perform(auth(get("/api/v1/users"), promoted)).andExpect(status().isOk());
   }
 
@@ -99,7 +99,7 @@ class UserAdminIT extends AbstractIntegrationTest {
     register(email);
     long id = idOf(email);
     mvc.perform(patchJson(id, Map.of("role", "ADMIN"), admin)).andExpect(status().isOk());
-    String token = login(email, PASSWORD).get("accessToken").asText();
+    String token = login(email, PASSWORD).get("accessToken").asString();
 
     mvc.perform(patchJson(id, Map.of("role", "USER"), admin)).andExpect(status().isOk());
 
@@ -145,7 +145,7 @@ class UserAdminIT extends AbstractIntegrationTest {
   void deletingAUserRemovesTheirAccountAndData() throws Exception {
     String email = uniqueEmail();
     var tokens = register(email);
-    String token = tokens.get("accessToken").asText();
+    String token = tokens.get("accessToken").asString();
     long id = idOf(email);
     mvc.perform(
             auth(post("/api/v1/test-results"), token)
@@ -172,7 +172,7 @@ class UserAdminIT extends AbstractIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(
                     json.writeValueAsString(
-                        Map.of("refreshToken", tokens.get("refreshToken").asText()))))
+                        Map.of("refreshToken", tokens.get("refreshToken").asString()))))
         .andExpect(status().isUnauthorized());
     mvc.perform(auth(delete("/api/v1/users/{id}", id), admin)).andExpect(status().isNotFound());
   }
