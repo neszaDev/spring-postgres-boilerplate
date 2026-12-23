@@ -22,7 +22,8 @@ class AuthFlowIT extends AbstractIntegrationTest {
 
     mvc.perform(
             get("/api/v1/users/me")
-                .header(HttpHeaders.AUTHORIZATION, bearer(registered.get("accessToken").asText())))
+                .header(
+                    HttpHeaders.AUTHORIZATION, bearer(registered.get("accessToken").asString())))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.email").value(email))
         .andExpect(jsonPath("$.role").value("USER"))
@@ -38,7 +39,7 @@ class AuthFlowIT extends AbstractIntegrationTest {
                     .getResponse()
                     .getContentAsString())
             .get("refreshToken")
-            .asText();
+            .asString();
 
     // Refresh rotates: the new token works, the old one is rejected.
     String rotated =
@@ -49,7 +50,7 @@ class AuthFlowIT extends AbstractIntegrationTest {
                     .getResponse()
                     .getContentAsString())
             .get("refreshToken")
-            .asText();
+            .asString();
     postJson("/api/v1/auth/refresh", Map.of("refreshToken", refresh))
         .andExpect(status().isUnauthorized());
 
