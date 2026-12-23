@@ -11,7 +11,8 @@ FROM local AS build
 RUN mvn -B -DskipTests package
 
 FROM eclipse-temurin:21-jre-alpine AS runtime
-RUN addgroup -S app && adduser -S app -G app
+# `apk upgrade` pulls OS fixes (e.g. busybox, openssl) that land before the next base image tag.
+RUN apk upgrade --no-cache && addgroup -S app && adduser -S app -G app
 WORKDIR /app
 # Uploaded files (FILES_DIR defaults to data/files); compose mounts a volume here.
 RUN mkdir -p /app/data/files && chown -R app:app /app/data

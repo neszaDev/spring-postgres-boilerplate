@@ -3,16 +3,16 @@ package com.example.boilerplate.support;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Base for {@code *IT} classes: full application context, real security filter chain, and a shared
@@ -67,11 +67,11 @@ public abstract class AbstractIntegrationTest {
   }
 
   protected String adminAccessToken() throws Exception {
-    return login(ADMIN_EMAIL, ADMIN_PASSWORD).get("accessToken").asText();
+    return login(ADMIN_EMAIL, ADMIN_PASSWORD).get("accessToken").asString();
   }
 
   protected String registerAndGetAccessToken() throws Exception {
-    return register(uniqueEmail()).get("accessToken").asText();
+    return register(uniqueEmail()).get("accessToken").asString();
   }
 
   protected static String bearer(String accessToken) {
