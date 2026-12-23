@@ -33,8 +33,8 @@ with table `<table>` needs:
    and the other-owner 404. Add a `*Test` for logic that needs no Spring context.
 7. **Docs**: an endpoint section in [api.md](api.md); the feature in the "Feature layout"
    list of [architecture.md](architecture.md) and in the `AGENTS.md` layout block.
-8. **Done** when `make verify` passes.
-9. Frontend: regenerate types in [nextjs-boilerplate](https://github.com/neszaDev/nextjs-boilerplate) (`make api-types`) and follow its docs/features.md → Add a feature.
+8. Frontend: regenerate types in [nextjs-boilerplate](https://github.com/neszaDev/nextjs-boilerplate) (`make api-types`) and follow its docs/features.md → Add a feature.
+9. **Done** when `make verify` passes.
 
 ## Remove the testresult example
 
@@ -65,5 +65,5 @@ with table `<table>` needs:
    ```
 
    Expected: only the drop migration and the `V4` and drop rows in `docs/database.md`.
-6. **Done** when `make verify` passes.
-7. Frontend: remove the matching slice with nextjs-boilerplate's docs/features.md → Remove the test-results example.
+6. Frontend: remove the matching slice with nextjs-boilerplate's docs/features.md → Remove the test-results example.
+7. **Done** when `make verify` passes.
