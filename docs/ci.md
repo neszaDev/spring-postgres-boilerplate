@@ -11,7 +11,7 @@ feature/* ──PR──▶ dev ──PR (release)──▶ main ──tag v1.2.
 
 | Workflow | Trigger | Does |
 |---|---|---|
-| `ci.yml` (**CI**) | every pull request | the jobs below, summed up by **CI Gate**, the one required check |
+| `ci.yml` (**CI**) | every pull request; weekly (Monday 02:00 UTC) on `main` and on demand (**Run workflow**) | the jobs below, summed up by **CI Gate**, the one required check |
 | `cd-dev.yml` (**CI/CD - dev**) | push to `dev` | CI, then publish `ghcr.io/<repo>:dev` |
 | `cd-main.yml` (**CI/CD - main**) | push to `main`, tags `v*` | CI, **approval** on the `main` environment, then publish `:main` + `:latest`, or `:1.2.3` + `:1.2` for tags |
 | `publish-image.yml` | called by the two above | the only place image build + push is defined; then rolls the image out to Azure Container Apps when the environment has `AZURE_*` variables ([deployment](deployment.md)) |
@@ -39,7 +39,15 @@ Each job runs the same command you can run locally. They run in parallel after
 | Integration tests (PostgreSQL) | `*IT` with Failsafe against `postgres:17-alpine` in Testcontainers, plus JaCoCo | `make verify` |
 | Docker build test | Builds the runtime image (same target and layer cache as publishing), then Trivy: no fixable high/critical advisory in the image | `make smoke` builds it |
 | App boot test | `scripts/smoke-test.sh` on that image: prod profile, real Postgres, health + readiness UP, JSON logs, Prometheus scrapable, `/actuator/metrics` not public, uploads writable | `make smoke` |
+| Published images | Weekly and on-demand runs only: Trivy on `ghcr.io/<repo>:main` and `:dev` (fixable high/critical fails; a tag not published yet is skipped) | |
 | **CI Gate** | Fails if any job above failed or was cancelled. The only check branch protection requires, so jobs can be added or split without touching settings | |
+
+**Weekly run:** new advisories appear without any change here. The weekly run repeats every job
+on `main` with the current advisory databases, and **Published images** scans what is already
+deployed: a published image never changes, while CI's own build picks up OS fixes through
+`apk upgrade`. When it fails, fix the dependency on `dev` as usual. When only a published image is
+affected, rerun its CD workflow to rebuild it. GitHub emails the failure to whoever last changed
+the schedule.
 
 A new push to a PR cancels the previous run. The boot test runs even if only the image scan
 failed, so you still learn whether the image starts.

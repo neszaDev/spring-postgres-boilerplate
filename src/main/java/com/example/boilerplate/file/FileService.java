@@ -58,7 +58,7 @@ public class FileService {
     if (upload.isEmpty()) throw new FileRejectedException(HttpStatus.BAD_REQUEST, "File is empty");
     if (upload.getSize() > properties.maxSize().toBytes())
       throw new FileRejectedException(
-          HttpStatus.PAYLOAD_TOO_LARGE, "File is larger than " + properties.maxSize());
+          HttpStatus.CONTENT_TOO_LARGE, "File is larger than " + properties.maxSize());
     String type = normalizeType(upload.getContentType());
     if (!properties.allowedTypes().contains(type))
       throw new FileRejectedException(

@@ -53,7 +53,7 @@ app:
 server:
   # Behind a proxy (e.g. the Next.js server) take the client IP from X-Forwarded-For, but only
   # when the connection comes from a trusted proxy: by default private and loopback addresses,
-  # override with SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES (a regex). Rate limits key on this IP.
-  forward-headers-strategy: native
+  # override with SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES (CIDR list or regex). Rate limits key on this IP.
+  request.header.forwarded.strategy: web-server
 info.app.name: ${spring.application.name}
 info.app.version: ${APP_VERSION:dev}

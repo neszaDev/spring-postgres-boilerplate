@@ -5,15 +5,16 @@ Keep this file the single source of truth; `CLAUDE.md` only imports it.
 
 ## What this is
 
-A Spring Boot 3.5 / Java 21 REST API on PostgreSQL: JWT access tokens + rotating refresh
+A Spring Boot 4.2 / Java 21 REST API on PostgreSQL: JWT access tokens + rotating refresh
 tokens, sign-in rate limits, admin user management, owner-scoped file uploads and a
 `test-results` CRUD example, Flyway migrations, Actuator/Prometheus, Docker. Architecture
 overview: [docs/architecture.md](docs/architecture.md). Why the repo is set up this way:
 [docs/plans/0001-repository-hardening.md](docs/plans/0001-repository-hardening.md).
 
 Deeper guides, read the relevant one before changing that area:
-[configuration](docs/configuration.md) · [database/migrations](docs/database.md) ·
-[testing](docs/testing.md) · [CI](docs/ci.md) · [API](docs/api.md) · [deployment](docs/deployment.md)
+[features](docs/features.md) · [configuration](docs/configuration.md) ·
+[database/migrations](docs/database.md) · [testing](docs/testing.md) · [CI](docs/ci.md) ·
+[API](docs/api.md) · [deployment](docs/deployment.md)
 
 ## Layout
 

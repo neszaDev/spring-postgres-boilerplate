@@ -58,7 +58,7 @@ with the JaCoCo report of its own tests). They are never committed.
 
 - **`Could not find a valid Docker environment`**: start Docker. `make verify` does this for you
   on macOS (`scripts/ensure-docker.sh`); plain `./mvnw verify` doesn't. Testcontainers needs
-  1.21.4 or newer for Docker Engine 29 (managed by Spring Boot 3.5.16+).
+  1.21.4 or newer for Docker Engine 29 (Spring Boot 4.2 manages 2.x).
 - **`No qualifying bean of type 'UserMapper'` locally but not in CI**: the VS Code Java
   extension rebuilds `target/classes` while Maven runs, and races the MapStruct-generated
   class. Re-run without `clean`, or run from a fresh clone. It is not a code problem.

@@ -1,6 +1,6 @@
 # Spring Boot + PostgreSQL Boilerplate
 
-A production-oriented REST API starter: **Spring Boot 3.5, Java 21, PostgreSQL 17**, Flyway
+A production-oriented REST API starter: **Spring Boot 4.2, Java 21, PostgreSQL 17**, Flyway
 migrations, JWT access tokens with rotating refresh tokens, Actuator + Prometheus, JSON logs in
 production, and a multi-stage non-root Docker image. It includes an owner-scoped `test-results`
 CRUD feature as a worked example.
@@ -56,6 +56,7 @@ env/                            .env.example (tracked) and your local .env (git-
 | Guide | Covers |
 |---|---|
 | [Architecture](docs/architecture.md) | Request flow, feature layout, security model, persistence |
+| [Features](docs/features.md) | Add a feature, remove the example |
 | [API guide](docs/api.md) | Endpoints, error format, curl walkthrough |
 | [Configuration](docs/configuration.md) | Every environment variable and profile |
 | [Database](docs/database.md) | Flyway migrations: adding, naming, rules |
